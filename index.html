@@ -80,6 +80,22 @@
     .wheel-label { pointer-events: none; fill: #f1f5f9; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
     .wheel-icon { pointer-events: none; font-size: 19px; text-anchor: middle; }
 
+    /* Scroll reveal */
+    .reveal-ready { opacity: 0; }
+    .reveal-ready.in-view {
+      opacity: 1;
+      animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(36px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready { opacity: 1; }
+      .reveal-ready.in-view { animation: none; }
+    }
+
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #040812; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
@@ -310,7 +326,7 @@
           <div class="relative h-52 bg-gradient-to-br from-blue-950 via-space-900 to-space-950 border-b border-slate-800 flex flex-col items-center justify-center p-5 text-center">
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono text-[11px] font-semibold">CONFERENCE 01</span>
                <img
-                    src="image1.JPG"
+                    src="image1.jpg"
                     alt="NASA Artemis Conference"
                     class="w-full h-full object-cover"
                     />
@@ -901,6 +917,39 @@
     }
 
     drawRadar();
+
+    // D. Scroll reveal
+    (function () {
+      const selectors = [
+        'section:not(#top) .max-w-3xl.mb-14',          // section headers
+        '#about .lg\\:col-span-7 > p',
+        '#about .sm\\:grid-cols-2 > div',
+        '#about .lg\\:col-span-5 > .hud-card',
+        '#activities article',
+        '#workshops .hud-card',
+        '#committee .hud-card',
+        '#announcements .hud-card',
+        '#membership .hud-card',
+        'footer .grid > div'
+      ];
+
+      const items = document.querySelectorAll(selectors.join(','));
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+      items.forEach(el => {
+        const idx = Array.from(el.parentElement.children).indexOf(el);
+        el.style.setProperty('--reveal-delay', `${(idx % 3) * 120}ms`);
+        el.classList.add('reveal-ready');
+        io.observe(el);
+      });
+    })();
   </script>
 </body>
 </html>
