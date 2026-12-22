@@ -161,7 +161,7 @@
           <a href="#about" class="hover:text-ieee-600 transition-colors">About</a>
           <a href="#activities" class="hover:text-ieee-600 transition-colors">Activities</a>
           <a href="#workshops" class="hover:text-ieee-600 transition-colors">Workshops</a>
-          <a href="#committee" class="hover:text-ieee-600 transition-colors">Committee</a>
+          <a href="#committee" class="hidden hover:text-ieee-600 transition-colors">Committee</a>
           <a href="#announcements" class="hover:text-ieee-600 transition-colors">News & CanSat</a>
           <a href="#membership" class="hover:text-ieee-600 transition-colors">Membership</a>
           <a href="#resources" class="hover:text-ieee-600 transition-colors">Resources</a>
@@ -185,7 +185,7 @@
       <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Society Introduction</a>
       <a href="#activities" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Activities & Conferences</a>
       <a href="#workshops" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Online Workshops</a>
-      <a href="#committee" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Executive Committee</a>
+      <a href="#committee" class="mobile-nav-link hidden px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Executive Committee</a>
       <a href="#announcements" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Announcements & CanSat Team</a>
       <a href="#membership" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">IEEE AESS Membership</a>
       <a href="#resources" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Resources & Links</a>
@@ -223,12 +223,8 @@
         </span>
       </h1>
 
-      <p class="mt-5 text-sm sm:text-base font-medium uppercase tracking-[0.18em] text-slate-500">
-        Aerospace and Electronic Systems Society
-      </p>
-
       <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed font-normal">
-        Welcome to a community of passionate engineering students and innovators dedicated to aerospace, radar systems, and space exploration.
+        A community of engineering students and innovators focused on aerospace, radar, and space exploration.
       </p>
 
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -363,11 +359,7 @@
           <!-- TODO: Replace with Dr. Himed's photo / event flyer -->
           <div class="relative h-52 bg-gradient-to-br from-ieee-100 via-ieee-50 to-white border-b border-ieee-100 flex flex-col items-center justify-center p-5 text-center">
             <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-ieee-600 text-white font-mono text-[11px] font-semibold">CONFERENCE 02</span>
-                <img
-                    src=".png"
-                    alt="NASA Artemis Conference"
-                    class=" h-full object-cover"
-                    />
+                <img src="IMG_9705.JPG" alt="Lecture with Dr. Braham Himed at ENP" class="w-full h-full object-cover" />
           </div>
           <div class="p-6 sm:p-7 flex-1 flex flex-col">
             <div class="flex items-center space-x-2 text-xs font-mono text-ieee-600 mb-2">
@@ -466,7 +458,7 @@
   </section>
 
   <!-- 7. EXECUTIVE COMMITTEE -->
-  <section id="committee" class="py-20 sm:py-28 relative radar-grid-bg bg-ieee-50/60 border-b border-ieee-100">
+  <section id="committee" class="hidden py-20 sm:py-28 relative radar-grid-bg bg-ieee-50/60 border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-14">
         <div class="section-eyebrow mb-2.5">04 · Executive Committee</div>
@@ -571,7 +563,7 @@
   <section id="announcements" class="py-20 sm:py-28 relative bg-white border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">05 · Announcements & News</div>
+        <div class="section-eyebrow mb-2.5">04 · Announcements & News</div>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">Mission Dispatches & Team Recruitment</h2>
       </div>
 
@@ -609,14 +601,28 @@
           </div>
 
           <div class="lg:col-span-5">
-            <!-- TODO: Replace with CanSat render or team photo -->
-            <div class="h-64 sm:h-72 rounded-2xl bg-white border border-dashed border-ieee-300 flex flex-col items-center justify-center text-center p-6">
-                <img
-                    src="image"
-                    alt="NASA Artemis Conference"
-                    class="w-full h-full object-cover"
-                    />
-              
+            <!-- Swap for a render or team photo when ready -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-white border border-ieee-200">
+                <i class="fa-solid fa-parachute-box text-2xl text-aqua mb-3"></i>
+                <h4 class="text-sm font-semibold text-ieee-800">Recovery</h4>
+                <p class="text-xs text-slate-500 mt-1">Mechanical descent system</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white border border-ieee-200">
+                <i class="fa-solid fa-tower-broadcast text-2xl text-aqua mb-3"></i>
+                <h4 class="text-sm font-semibold text-ieee-800">Telemetry</h4>
+                <p class="text-xs text-slate-500 mt-1">In-flight data link</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white border border-ieee-200">
+                <i class="fa-solid fa-desktop text-2xl text-aqua mb-3"></i>
+                <h4 class="text-sm font-semibold text-ieee-800">Ground station</h4>
+                <p class="text-xs text-slate-500 mt-1">Live tracking</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white border border-ieee-200">
+                <i class="fa-solid fa-flask text-2xl text-aqua mb-3"></i>
+                <h4 class="text-sm font-semibold text-ieee-800">Science payload</h4>
+                <p class="text-xs text-slate-500 mt-1">Mission experiment</p>
+              </div>
             </div>
           </div>
         </div>
@@ -628,7 +634,7 @@
   <section id="membership" class="py-20 sm:py-28 relative radar-grid-bg bg-ieee-50/60 border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">06 · IEEE AESS Membership</div>
+        <div class="section-eyebrow mb-2.5">05 · IEEE AESS Membership</div>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">
           Why Join the IEEE Aerospace & Electronic Systems Society?
         </h2>
@@ -741,7 +747,7 @@
             <li><a href="#about" class="hover:text-white transition-colors">Society Introduction</a></li>
             <li><a href="#activities" class="hover:text-white transition-colors">Conferences & Synapseon</a></li>
             <li><a href="#workshops" class="hover:text-white transition-colors">Online Workshops</a></li>
-            <li><a href="#committee" class="hover:text-white transition-colors">Executive Committee</a></li>
+            <li class="hidden"><a href="#committee" class="hover:text-white transition-colors">Executive Committee</a></li>
             <li><a href="#announcements" class="hover:text-white transition-colors">CanSat & News</a></li>
             <li><a href="#membership" class="hover:text-white transition-colors">IEEE AESS Membership</a></li>
           </ul>
